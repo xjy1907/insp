@@ -1,4 +1,4 @@
-package com.jiubaiji.insp.console;
+package com.jiubaiji.insp.app;
 
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
@@ -8,10 +8,9 @@ import org.springframework.context.annotation.ComponentScan;
 @SpringBootApplication
 @ComponentScan("com.jiubaiji.insp")
 @MapperScan("com.jiubaiji.insp")
-public class ApiApplication {
+public class AppApplication {
 
-    public static void main(String[] args) {
-        SpringApplication.run(ApiApplication.class, args);
-    }
-
+  public static void main(String[] args) {
+    SpringApplication.run(AppApplication.class, args);
+  }
 }
