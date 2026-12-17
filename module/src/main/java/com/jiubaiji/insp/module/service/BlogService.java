@@ -27,18 +27,24 @@ public class BlogService {
    * @param coverImages 拼接好$的图片字符串
    * @param content 激励文案
    * @param sourceUrl 来源短链接
-   * @return 影响行数
+   * @return 新增成功的自增id，失败返回null
    */
-  public int create(String coverImages, String content, String sourceUrl) {
+  public Long create(String coverImages, String content, String sourceUrl) {
     Blog blog = new Blog();
     blog.setCoverImages(coverImages);
     blog.setContent(content);
     blog.setSourceUrl(sourceUrl);
-    long now = System.currentTimeMillis() / 1000;
+    int now = Math.toIntExact(System.currentTimeMillis() / 1000);
     blog.setCreateTime(now);
     blog.setUpdateTime(now);
     blog.setIsDeleted(0);
-    return blogMapper.insert(blog);
+
+    int row = blogMapper.insert(blog);
+    if (row > 0) {
+      // 插入成功，返回回填好的自增id
+      return blog.getId();
+    }
+    return null;
   }
 
   /** 修改Blog */
@@ -48,13 +54,13 @@ public class BlogService {
     blog.setCoverImages(coverImages);
     blog.setContent(content);
     blog.setSourceUrl(sourceUrl);
-    blog.setUpdateTime(System.currentTimeMillis() / 1000);
+    blog.setUpdateTime(Math.toIntExact(System.currentTimeMillis() / 1000));
     return blogMapper.update(blog);
   }
 
   /** 软删除 */
   public int delete(Long id) {
 
-    return blogMapper.delete(id, System.currentTimeMillis() / 1000);
+    return blogMapper.delete(id, Math.toIntExact(System.currentTimeMillis() / 1000));
   }
 }

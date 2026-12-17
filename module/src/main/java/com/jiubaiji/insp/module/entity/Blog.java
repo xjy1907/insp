@@ -10,7 +10,7 @@ public class Blog {
   private String coverImages;
   private String content;
   private String sourceUrl;
-  private Long createTime;
-  private Long updateTime;
+  private Integer createTime;
+  private Integer updateTime;
   private Integer isDeleted;
 }

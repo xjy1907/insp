@@ -15,7 +15,8 @@ public class BlogController {
       @RequestParam("coverImages") String coverImages,
       @RequestParam("content") String content,
       @RequestParam("sourceUrl") String sourceUrl) {
-    return 1 == blogService.create(coverImages, content, sourceUrl) ? "成功" : "失败";
+    Long newId = blogService.create(coverImages, content, sourceUrl);
+    return newId != null ? "自增id是：" + newId : "失败";
   }
 
   @RequestMapping("/blog/update")

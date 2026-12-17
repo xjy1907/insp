@@ -21,5 +21,5 @@ public interface BlogMapper {
   int update(@Param("blog") Blog blog);
 
   @Update("UPDATE blog SET is_deleted = 1, update_time = #{updateTime} WHERE id = #{id}")
-  int delete(@Param("id") Long id, @Param("updateTime") Long updateTime);
+  int delete(@Param("id") Long id, @Param("updateTime") Integer updateTime);
 }

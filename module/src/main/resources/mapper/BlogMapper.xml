@@ -3,18 +3,34 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.jiubaiji.insp.module.mapper.BlogMapper">
 
-    <insert id="insert">
-        INSERT INTO blog (cover_images, content, source_url, create_time, update_time, is_deleted)
-        VALUES (#{blog.coverImages}, #{blog.content}, #{blog.sourceUrl}, #{blog.createTime}, #{blog.updateTime},
-        #{blog.isDeleted})
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO blog
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="blog.coverImages != null and blog.coverImages != ''">cover_images,</if>
+            <if test="blog.content != null and blog.content != ''">content,</if>
+            <if test="blog.sourceUrl != null and blog.sourceUrl != ''">source_url,</if>
+            <if test="blog.createTime != null">create_time,</if>
+            <if test="blog.updateTime != null">update_time,</if>
+            is_deleted
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="blog.coverImages != null and blog.coverImages != ''">#{blog.coverImages},</if>
+            <if test="blog.content != null and blog.content != ''">#{blog.content},</if>
+            <if test="blog.sourceUrl != null and blog.sourceUrl != ''">#{blog.sourceUrl},</if>
+            <if test="blog.createTime != null">#{blog.createTime},</if>
+            <if test="blog.updateTime != null">#{blog.updateTime},</if>
+            #{blog.isDeleted}
+        </trim>
     </insert>
 
     <update id="update">
         UPDATE blog
-        SET cover_images = #{blog.coverImages},
-        content = #{blog.content},
-        source_url = #{blog.sourceUrl},
-        update_time = #{blog.updateTime}
+        <set>
+            <if test="blog.coverImages != null and blog.coverImages != ''">, cover_images = #{blog.coverImages}</if>
+            <if test="blog.content != null and blog.content != ''">, content = #{blog.content}</if>
+            <if test="blog.sourceUrl != null and blog.sourceUrl != ''">, source_url = #{blog.sourceUrl}</if>
+            <if test="blog.updateTime != null">, update_time = #{blog.updateTime}</if>
+        </set>
         WHERE id = #{blog.id}
     </update>
 
