@@ -21,6 +21,18 @@ public class BlogService {
     return blogMapper.getAll();
   }
 
+  // ============新增：后台分页查询============
+  public List<Blog> getPageList(Integer page, Integer pageSize) {
+    // offset = (page-1)*pageSize
+    int offset = (page - 1) * pageSize;
+    return blogMapper.selectPage(offset, pageSize);
+  }
+
+  // ============新增：获取总条数============
+  public Long getTotal() {
+    return blogMapper.selectTotal();
+  }
+
   /**
    * 新增激励素材Blog
    *
@@ -60,7 +72,6 @@ public class BlogService {
 
   /** 软删除 */
   public int delete(Long id) {
-
     return blogMapper.delete(id, Math.toIntExact(System.currentTimeMillis() / 1000));
   }
 }

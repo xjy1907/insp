@@ -16,6 +16,14 @@ public interface BlogMapper {
   @Select("SELECT * FROM blog WHERE is_deleted = 0")
   List<Blog> getAll();
 
+  // ==========新增 管理后台分页查询==========
+  @Select("SELECT * FROM blog WHERE is_deleted = 0 ORDER BY id LIMIT #{offset}, #{pageSize}")
+  List<Blog> selectPage(@Param("offset") int offset, @Param("pageSize") int pageSize);
+
+  // ==========新增 查询有效博客总条数==========
+  @Select("SELECT count(*) FROM blog WHERE is_deleted = 0")
+  Long selectTotal();
+
   int insert(@Param("blog") Blog blog);
 
   int update(@Param("blog") Blog blog);

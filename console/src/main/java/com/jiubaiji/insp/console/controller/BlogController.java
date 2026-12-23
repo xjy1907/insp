@@ -1,6 +1,17 @@
 package com.jiubaiji.insp.console.controller;
 
+import com.jiubaiji.insp.console.domain.BlogInfoVo;
+import com.jiubaiji.insp.console.domain.BlogListFeedVo;
+import com.jiubaiji.insp.console.domain.BlogListVo;
+import com.jiubaiji.insp.module.entity.Blog;
 import com.jiubaiji.insp.module.service.BlogService;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -8,7 +19,63 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class BlogController {
+  // 时间格式化器，文档要求 yyyy‑MM‑dd HH:mm:ss
+  private static final DateTimeFormatter FORMATTER =
+      DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
   @Autowired private BlogService blogService;
+
+  /** 列表接口 /blog/list 返回 BlogListFeedVo 两层VO对象，严格匹配接口文档 请求参数 page 当前页码；pageSize后端控制，前端不传（后控前模式） */
+  @RequestMapping("/blog/list")
+  public BlogListFeedVo blogList(@RequestParam("page") Integer page) {
+    BlogListFeedVo feedVo = new BlogListFeedVo();
+    // pageSize取Vo默认值=3
+    Integer pageSize = feedVo.getPageSize();
+
+    // 调用service分页查询，不再查询全部
+    List<Blog> blogEntityList = blogService.getPageList(page, pageSize);
+    // 查询总记录数
+    Long total = blogService.getTotal();
+
+    List<BlogListVo> itemVoList = new ArrayList<>();
+    for (Blog blog : blogEntityList) {
+      BlogListVo itemVo = new BlogListVo();
+      String[] allImgArr = blog.getCoverImages().split("\\$");
+      // 只取第一张，包装成 List
+      itemVo.setWallImage(allImgArr[0]).setContent(blog.getContent()).setBlogId(blog.getId());
+      itemVoList.add(itemVo);
+    }
+
+    feedVo.setList(itemVoList);
+    feedVo.setTotal(total);
+    // pageSize已经有默认值3，可以不用set
+    return feedVo;
+  }
+
+  @RequestMapping("/blog/info")
+  public BlogInfoVo blogInfo(@RequestParam("blogId") Long blogId) {
+    Blog blog = blogService.getById(blogId);
+    List<String> imgList = Arrays.asList(blog.getCoverImages().split("\\$"));
+
+    // 课件要求：int * 1000L 转为 long，防止溢出
+    long createMilli = blog.getCreateTime() * 1000L;
+    long updateMilli = blog.getUpdateTime() * 1000L;
+
+    LocalDateTime createDt =
+        LocalDateTime.ofInstant(Instant.ofEpochMilli(createMilli), ZoneId.systemDefault());
+    LocalDateTime updateDt =
+        LocalDateTime.ofInstant(Instant.ofEpochMilli(updateMilli), ZoneId.systemDefault());
+    String createTimeStr = FORMATTER.format(createDt);
+    String updateTimeStr = FORMATTER.format(updateDt);
+
+    BlogInfoVo blogInfoVo =
+        new BlogInfoVo()
+            .setCoverImages(imgList)
+            .setContent(blog.getContent())
+            .setSourceUrl(blog.getSourceUrl())
+            .setCreateTime(createTimeStr)
+            .setUpdateTime(updateTimeStr);
+    return blogInfoVo;
+  }
 
   @RequestMapping("/blog/create")
   public String create(
