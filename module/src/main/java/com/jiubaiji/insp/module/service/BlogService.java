@@ -25,12 +25,14 @@ public class BlogService {
   public List<Blog> getPageList(Integer page, Integer pageSize) {
     // offset = (page-1)*pageSize
     int offset = (page - 1) * pageSize;
-    return blogMapper.selectPage(offset, pageSize);
+    return blogMapper.getPageList(offset, pageSize);
+    // return blogMapper.selectPage(offset, pageSize);
   }
 
   // ============新增：获取总条数============
   public Long getTotal() {
-    return blogMapper.selectTotal();
+    return blogMapper.getTotal();
+    // return blogMapper.selectTotal();
   }
 
   /**

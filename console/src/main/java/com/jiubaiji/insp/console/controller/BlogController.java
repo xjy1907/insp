@@ -45,7 +45,7 @@ public class BlogController {
       itemVoList.add(itemVo);
     }
 
-    feedVo.setList(itemVoList);
+    feedVo.setBlogList(itemVoList);
     feedVo.setTotal(total);
     // pageSize已经有默认值3，可以不用set
     return feedVo;

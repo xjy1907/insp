@@ -7,5 +7,6 @@ import lombok.experimental.Accessors;
 @Data
 @Accessors(chain = true)
 public class BlogListFeedVo {
-  private List<BlogListVo> list;
+  private List<BlogListVo> blogList;
+  private Boolean isEnd;
 }

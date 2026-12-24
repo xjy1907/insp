@@ -26,27 +26,32 @@ public class BlogController {
             .setCoverImages(imgList)
             .setContent(blog.getContent())
             .setSourceUrl(blog.getSourceUrl());
-
     return blogInfoVo;
   }
 
-  /** 列表接口 /blog/list 返回 BlogListFeedVo 两层VO对象，严格匹配接口文档 */
+  /**
+   * C端瀑布流分页，不查总数，一次请求一次SQL
+   *
+   * @param page 页码，从 1 开始
+   */
   @RequestMapping("/blog/list")
-  public BlogListFeedVo blogList() {
-    List<Blog> blogEntityList = blogService.getAll();
-    List<BlogListVo> itemVoList = new ArrayList<>();
+  public BlogListFeedVo blogList(@RequestParam("page") Integer page) {
+    int pageSize = 8;
+    List<Blog> blogEntityList = blogService.getPageList(page, pageSize);
 
+    List<BlogListVo> itemVoList = new ArrayList<>();
     for (Blog blog : blogEntityList) {
       BlogListVo itemVo = new BlogListVo();
       String[] allImgArr = blog.getCoverImages().split("\\$");
-      // 只取第一张，包装成 List
       itemVo.setWallImage(allImgArr[0]).setContent(blog.getContent()).setBlogId(blog.getId());
-
       itemVoList.add(itemVo);
     }
 
+    // 核心规则：返回条数 < pageSize → isEnd=true
+    boolean isEnd = blogEntityList.size() < pageSize;
     BlogListFeedVo feedVo = new BlogListFeedVo();
-    feedVo.setList(itemVoList);
+    feedVo.setBlogList(itemVoList);
+    feedVo.setIsEnd(isEnd);
     return feedVo;
   }
 }
