@@ -8,7 +8,6 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class BlogService {
-
   @Autowired private BlogMapper blogMapper;
 
   /** 根据id查询详情 */
@@ -22,17 +21,15 @@ public class BlogService {
   }
 
   // ============新增：后台分页查询============
-  public List<Blog> getPageList(Integer page, Integer pageSize) {
+  public List<Blog> getPageList(Integer page, Integer pageSize, String keyword) {
     // offset = (page-1)*pageSize
     int offset = (page - 1) * pageSize;
-    return blogMapper.getPageList(offset, pageSize);
-    // return blogMapper.selectPage(offset, pageSize);
+    return blogMapper.getPageList(offset, pageSize, keyword);
   }
 
   // ============新增：获取总条数============
-  public Long getTotal() {
-    return blogMapper.getTotal();
-    // return blogMapper.selectTotal();
+  public Long getTotal(String keyword) {
+    return blogMapper.getTotal(keyword);
   }
 
   /**

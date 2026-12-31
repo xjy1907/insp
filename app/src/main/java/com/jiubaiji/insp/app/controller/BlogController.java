@@ -33,11 +33,14 @@ public class BlogController {
    * C端瀑布流分页，不查总数，一次请求一次SQL
    *
    * @param page 页码，从 1 开始
+   * @param keyword 可选，文案模糊搜索
    */
   @RequestMapping("/blog/list")
-  public BlogListFeedVo blogList(@RequestParam("page") Integer page) {
+  public BlogListFeedVo blogList(
+      @RequestParam("page") Integer page,
+      @RequestParam(value = "keyword", required = false) String keyword) {
     int pageSize = 8;
-    List<Blog> blogEntityList = blogService.getPageList(page, pageSize);
+    List<Blog> blogEntityList = blogService.getPageList(page, pageSize, keyword);
 
     List<BlogListVo> itemVoList = new ArrayList<>();
     for (Blog blog : blogEntityList) {

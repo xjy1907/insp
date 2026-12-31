@@ -26,15 +26,17 @@ public class BlogController {
 
   /** 列表接口 /blog/list 返回 BlogListFeedVo 两层VO对象，严格匹配接口文档 请求参数 page 当前页码；pageSize后端控制，前端不传（后控前模式） */
   @RequestMapping("/blog/list")
-  public BlogListFeedVo blogList(@RequestParam("page") Integer page) {
+  public BlogListFeedVo blogList(
+      @RequestParam("page") Integer page,
+      @RequestParam(value = "keyword", required = false) String keyword) {
     BlogListFeedVo feedVo = new BlogListFeedVo();
     // pageSize取Vo默认值=3
     Integer pageSize = feedVo.getPageSize();
 
     // 调用service分页查询，不再查询全部
-    List<Blog> blogEntityList = blogService.getPageList(page, pageSize);
+    List<Blog> blogEntityList = blogService.getPageList(page, pageSize, keyword);
     // 查询总记录数
-    Long total = blogService.getTotal();
+    Long total = blogService.getTotal(keyword);
 
     List<BlogListVo> itemVoList = new ArrayList<>();
     for (Blog blog : blogEntityList) {
