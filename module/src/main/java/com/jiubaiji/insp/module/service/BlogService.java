@@ -20,53 +20,55 @@ public class BlogService {
     return blogMapper.getAll();
   }
 
-  // ============新增：后台分页查询============
+  // ============后台分页查询============
   public List<Blog> getPageList(Integer page, Integer pageSize, String keyword) {
     // offset = (page-1)*pageSize
     int offset = (page - 1) * pageSize;
     return blogMapper.getPageList(offset, pageSize, keyword);
   }
 
-  // ============新增：获取总条数============
+  // ============获取总条数============
   public Long getTotal(String keyword) {
     return blogMapper.getTotal(keyword);
   }
 
-  /**
-   * 新增激励素材Blog
-   *
-   * @param coverImages 拼接好$的图片字符串
-   * @param content 激励文案
-   * @param sourceUrl 来源短链接
-   * @return 新增成功的自增id，失败返回null
-   */
-  public Long create(String coverImages, String content, String sourceUrl) {
-    Blog blog = new Blog();
-    blog.setCoverImages(coverImages);
-    blog.setContent(content);
-    blog.setSourceUrl(sourceUrl);
-    int now = Math.toIntExact(System.currentTimeMillis() / 1000);
-    blog.setCreateTime(now);
-    blog.setUpdateTime(now);
-    blog.setIsDeleted(0);
-
-    int row = blogMapper.insert(blog);
-    if (row > 0) {
-      // 插入成功，返回回填好的自增id
-      return blog.getId();
+  /** 合并新增+更新：edit id == null → 新增 id != null → 更新 入参：edit(id,coverImages,content,sourceUrl) */
+  public Long edit(Long id, String coverImages, String content, String sourceUrl) {
+    // 参数校验：仅校验 coverImages、sourceUrl
+    if (coverImages == null || coverImages.isBlank()) {
+      throw new RuntimeException("coverImages cannot be blank");
     }
-    return null;
-  }
+    if (sourceUrl == null || sourceUrl.isBlank()) {
+      throw new RuntimeException("sourceUrl cannot be blank");
+    }
 
-  /** 修改Blog */
-  public int update(Long id, String coverImages, String content, String sourceUrl) {
+    int now = Math.toIntExact(System.currentTimeMillis() / 1000);
     Blog blog = new Blog();
-    blog.setId(id);
     blog.setCoverImages(coverImages);
     blog.setContent(content);
     blog.setSourceUrl(sourceUrl);
-    blog.setUpdateTime(Math.toIntExact(System.currentTimeMillis() / 1000));
-    return blogMapper.update(blog);
+
+    if (id == null) {
+      // 新增
+      blog.setCreateTime(now);
+      blog.setUpdateTime(now);
+      blog.setIsDeleted(0);
+      int row = blogMapper.insert(blog);
+      if (row > 0) {
+        return blog.getId();
+      }
+      return null;
+    } else {
+      // 更新：校验id是否存在
+      Blog existBlog = blogMapper.getById(id);
+      if (existBlog == null) {
+        throw new RuntimeException("blog not found");
+      }
+      blog.setId(id);
+      blog.setUpdateTime(now);
+      int row = blogMapper.update(blog);
+      return row > 0 ? id : null;
+    }
   }
 
   /** 软删除 */

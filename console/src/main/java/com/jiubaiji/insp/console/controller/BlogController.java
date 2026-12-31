@@ -84,8 +84,18 @@ public class BlogController {
       @RequestParam("coverImages") String coverImages,
       @RequestParam("content") String content,
       @RequestParam("sourceUrl") String sourceUrl) {
-    Long newId = blogService.create(coverImages, content, sourceUrl);
-    return newId != null ? "自增id是：" + newId : "失败";
+    try {
+      Long newId = blogService.edit(null, coverImages, content, sourceUrl);
+      return newId != null ? "自增id是：" + newId : "新增失败";
+    } catch (RuntimeException e) {
+      String msg = e.getMessage();
+      if ("coverImages cannot be blank".equals(msg)) {
+        return "coverImages不能为空";
+      } else if ("sourceUrl cannot be blank".equals(msg)) {
+        return "sourceUrl不能为空";
+      }
+      return "新增失败";
+    }
   }
 
   @RequestMapping("/blog/update")
@@ -94,7 +104,20 @@ public class BlogController {
       @RequestParam("coverImages") String coverImages,
       @RequestParam("content") String content,
       @RequestParam("sourceUrl") String sourceUrl) {
-    return 1 == blogService.update(blogId, coverImages, content, sourceUrl) ? "成功" : "失败";
+    try {
+      Long resultId = blogService.edit(blogId, coverImages, content, sourceUrl);
+      return resultId != null ? "修改成功，id：" + resultId : "更新失败";
+    } catch (RuntimeException e) {
+      String msg = e.getMessage();
+      if ("blog not found".equals(msg)) {
+        return "id不存在";
+      } else if ("coverImages cannot be blank".equals(msg)) {
+        return "coverImages不能为空";
+      } else if ("sourceUrl cannot be blank".equals(msg)) {
+        return "sourceUrl不能为空";
+      }
+      return "更新失败";
+    }
   }
 
   @RequestMapping("/blog/delete")

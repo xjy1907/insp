@@ -4,7 +4,7 @@
 <mapper namespace="com.jiubaiji.insp.module.mapper.BlogMapper">
 
     <select id="getById" resultType="Blog">
-        SELECT * FROM blog WHERE id = #{id} AND is_deleted = 0
+        SELECT * FROM blog WHERE id = #{id}
     </select>
 
     <select id="getAll" resultType="Blog">

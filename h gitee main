@@ -1,0 +1,53 @@
+[33mcommit 9320619012b6b685084d77d4713c854131cdfb96[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeat/six-request-body[m[33m)[m
+Author: xjy1907git <xjy1907@163.com>
+Date:   Thu Dec 31 21:10:57 2026 +0800
+
+    feat(insp): 第六关 blog/list 改为 @RequestBody 接收DTO，支持Apifox JSON测试
+
+[33mcommit bb2161c928ca6bb4a5b41bc1d75a96bb4c7d9561[m[33m ([m[1;31morigin/main[m[33m, [m[1;31mgitee/main[m[33m, [m[1;32mmain[m[33m)[m
+Author: xjy1907git <xjy1907@163.com>
+Date:   Thu Dec 31 20:37:14 2026 +0800
+
+    feat(insp): 第六关 - 完成模糊查询，动态SQL if 判断keyword，keyword非必传
+
+[33mcommit 7db47c49125b94550a6a0c9f3bb7b8bb821c380b[m
+Author: xjy1907git <xjy1907@163.com>
+Date:   Thu Dec 24 19:25:59 2026 +0800
+
+    feat: 完成APP端分页与管理后台列表、详情接口开发
+    1. 实现管理后台分页列表接口，返回list、total、pageSize，limit分页+count统计总数
+    2. 实现管理后台详情接口，返回APP详情字段，追加格式化的createTime、updateTime
+    3. 完成APP端瀑布流分页，实现isEnd逻辑，优化减少count数据库查询
+    4. 更新对应接口文档
+
+[33mcommit a3980ab071f80eeb4cb04c8604c5562f28644644[m
+Author: xjy1907git <xjy1907@163.com>
+Date:   Wed Dec 23 22:19:05 2026 +0800
+
+    feat: 完成管理后台列表、详情接口开发
+    1. 实现管理后台列表分页接口，返回list、total、pageSize
+    2. 实现管理后台详情接口，携带createTime、updateTime返回
+    3. 调整SQL实现分页limit、排序、count统计逻辑
+    4. 更新对应接口文档
+
+[33mcommit 344af495686ebce6c0920372370bc47d72e65b72[m
+Author: xjy1907git <xjy1907@163.com>
+Date:   Fri Dec 18 00:18:37 2026 +0800
+
+    feat & refactor: 完成Blog多项功能调整与改造
+    1. 实现 MyBatis 动态 SQL，开启 SQL 日志打印
+    2. 新增 insert 返回自增主键 id
+    3. 将 createTime、updateTime 字段类型修改为 Integer
+    4. 修改 Blog 新增接口返回结构，同步更新接口文档
+
+[33mcommit 73a006b859eedc12e846e1c8cea4225b825654cb[m
+Author: xjy1907git <xjy1907@163.com>
+Date:   Tue Dec 15 23:50:48 2026 +0800
+
+    refactor: 项目重构，代码格式化和目录调整
+
+[33mcommit c133a738f2b86067f3e1425d8e74627671f50223[m
+Author: xjy1907git <xjy1907@163.com>
+Date:   Tue Dec 15 12:53:39 2026 +0800
+
+    first commit，完成app端和console端共5个接口
