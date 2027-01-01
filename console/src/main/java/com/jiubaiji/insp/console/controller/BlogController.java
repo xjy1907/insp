@@ -124,4 +124,13 @@ public class BlogController {
   public String delete2(@RequestParam("blogId") Long blogId) {
     return 1 == blogService.delete(blogId) ? "成功" : "失败";
   }
+
+  /** 专门用于测试全局异常捕获，测试完成请删除此接口，禁止提交代码 */
+  @RequestMapping("/blog/testGlobalException")
+  public String testGlobalException() {
+    String str = null;
+    // 手动制造空指针NPE，没有try‑catch，会进入全局异常处理器
+    str.length();
+    return "ok";
+  }
 }
